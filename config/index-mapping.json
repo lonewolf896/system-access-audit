@@ -1,0 +1,441 @@
+{
+  "mappings": {
+    "properties": {
+      "metadata": {
+        "properties": {
+          "hostname": { "type": "keyword" },
+          "os": { "type": "text" },
+          "os_family": { "type": "keyword" },
+          "collected_at": { "type": "date" },
+          "module_version": { "type": "keyword" },
+          "collector": { "type": "keyword" },
+          "elevated": { "type": "boolean" },
+          "warnings": { "type": "text" },
+          "script_version_hash": { "type": "keyword" }
+        }
+      },
+      "users": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "username": { "type": "keyword" },
+          "sid": { "type": "keyword" },
+          "uid": { "type": "integer" },
+          "gid": { "type": "integer" },
+          "enabled": { "type": "boolean" },
+          "locked": { "type": "boolean" },
+          "full_name": { "type": "text" },
+          "description": { "type": "text" },
+          "gecos": { "type": "text" },
+          "home_dir": { "type": "keyword" },
+          "shell": { "type": "keyword" },
+          "password_status": { "type": "keyword" },
+          "password_changeable": { "type": "boolean" },
+          "password_expires": { "type": "boolean" },
+          "password_required": { "type": "boolean" },
+          "password_last_changed": { "type": "date" },
+          "last_logon": { "type": "text" },
+          "last_login": { "type": "text" },
+          "is_service_account": { "type": "boolean" },
+          "account_type": { "type": "integer" },
+          "groups": { "type": "keyword" },
+          "group_memberships": { "type": "keyword" }
+        }
+      },
+      "groups": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "sid": { "type": "keyword" },
+          "gid": { "type": "integer" },
+          "description": { "type": "text" },
+          "members": {
+            "type": "nested",
+            "properties": {
+              "name": { "type": "keyword" },
+              "domain": { "type": "keyword" },
+              "type": { "type": "keyword" }
+            }
+          },
+          "primary_members": { "type": "keyword" }
+        }
+      },
+      "services": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "display_name": { "type": "keyword" },
+          "logon_account": { "type": "keyword" },
+          "state": { "type": "keyword" },
+          "start_mode": { "type": "keyword" },
+          "path_name": {
+            "type": "text",
+            "fields": { "raw": { "type": "keyword", "ignore_above": 1024 } }
+          },
+          "description": { "type": "text" },
+          "process_id": { "type": "integer" },
+          "service_type": { "type": "keyword" },
+          "unit": { "type": "keyword" },
+          "user": { "type": "keyword" },
+          "group": { "type": "keyword" },
+          "active_state": { "type": "keyword" },
+          "sub_state": { "type": "keyword" },
+          "unit_file_state": { "type": "keyword" },
+          "main_pid": { "type": "integer" },
+          "exec_start": {
+            "type": "text",
+            "fields": { "raw": { "type": "keyword", "ignore_above": 1024 } }
+          },
+          "security_settings": {
+            "properties": {
+              "protect_system": { "type": "keyword" },
+              "protect_home": { "type": "keyword" },
+              "no_new_privileges": { "type": "boolean" },
+              "private_tmp": { "type": "boolean" },
+              "capability_bounding_set": { "type": "text" },
+              "memory_deny_write_execute": { "type": "boolean" },
+              "restrict_namespaces": { "type": "boolean" },
+              "restrict_suid_sgid": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "scheduled_tasks": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "path": { "type": "keyword" },
+          "state": { "type": "keyword" },
+          "author": { "type": "keyword" },
+          "run_as": { "type": "keyword" },
+          "triggers": { "type": "keyword" },
+          "last_run_result": { "type": "integer" },
+          "last_run_time": { "type": "date" },
+          "next_run_time": { "type": "date" },
+          "description": { "type": "text" },
+          "type": { "type": "keyword" },
+          "user": { "type": "keyword" },
+          "entry": { "type": "text", "fields": { "raw": { "type": "keyword", "ignore_above": 1024 } } },
+          "source": { "type": "keyword" },
+          "unit": { "type": "keyword" },
+          "activates": { "type": "keyword" },
+          "enabled": { "type": "keyword" }
+        }
+      },
+      "processes": {
+        "type": "nested",
+        "properties": {
+          "pid": { "type": "integer" },
+          "parent_pid": { "type": "integer" },
+          "ppid": { "type": "integer" },
+          "name": { "type": "keyword" },
+          "user": { "type": "keyword" },
+          "sid": { "type": "keyword" },
+          "uid": { "type": "integer" },
+          "session_id": { "type": "integer" },
+          "tty": { "type": "keyword" },
+          "stat": { "type": "keyword" },
+          "start_time": { "type": "text" },
+          "creation_date": { "type": "date" },
+          "working_set": { "type": "long" },
+          "command": { "type": "keyword" },
+          "command_line": {
+            "type": "text",
+            "fields": { "raw": { "type": "keyword", "ignore_above": 2048 } }
+          },
+          "cgroup": { "type": "text" },
+          "namespaces": {
+            "type": "object",
+            "enabled": false
+          }
+        }
+      },
+      "logon_sessions": {
+        "type": "nested",
+        "properties": {
+          "logon_id": { "type": "keyword" },
+          "logon_type": { "type": "integer" },
+          "logon_type_name": { "type": "keyword" },
+          "user": { "type": "keyword" },
+          "start_time": { "type": "date" },
+          "authentication_package": { "type": "keyword" },
+          "active_sessions": {
+            "type": "nested",
+            "properties": {
+              "user": { "type": "keyword" },
+              "tty": { "type": "keyword" },
+              "login_time": { "type": "text" },
+              "remote_host": { "type": "keyword" },
+              "status": { "type": "keyword" }
+            }
+          },
+          "session_details": {
+            "type": "nested",
+            "properties": {
+              "user": { "type": "keyword" },
+              "tty": { "type": "keyword" },
+              "remote_host": { "type": "keyword" },
+              "idle": { "type": "keyword" },
+              "current_process": { "type": "text" }
+            }
+          },
+          "recent_logins": {
+            "type": "nested",
+            "properties": {
+              "user": { "type": "keyword" },
+              "tty": { "type": "keyword" },
+              "host": { "type": "keyword" },
+              "details": { "type": "text" }
+            }
+          }
+        }
+      },
+      "privileges": {
+        "properties": {
+          "user_rights_assignments": {
+            "type": "nested",
+            "properties": {
+              "privilege": { "type": "keyword" },
+              "assignees": { "type": "keyword" }
+            }
+          },
+          "process_privileges": {
+            "type": "nested",
+            "properties": {
+              "pid": { "type": "integer" },
+              "name": { "type": "keyword" },
+              "user": { "type": "keyword" }
+            }
+          }
+        }
+      },
+      "permissions": {
+        "type": "nested",
+        "properties": {
+          "path": { "type": "keyword" },
+          "type": { "type": "keyword" },
+          "owner": { "type": "keyword" },
+          "group": { "type": "keyword" },
+          "permissions_octal": { "type": "keyword" },
+          "world_readable": { "type": "boolean" },
+          "world_writable": { "type": "boolean" },
+          "access_rules": {
+            "type": "nested",
+            "properties": {
+              "identity": { "type": "keyword" },
+              "rights": { "type": "keyword" },
+              "access_type": { "type": "keyword" },
+              "inherited": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "network_shares": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "path": { "type": "keyword" },
+          "description": { "type": "text" },
+          "type": { "type": "keyword" },
+          "share_permissions": {
+            "type": "nested",
+            "properties": {
+              "identity": { "type": "keyword" },
+              "domain": { "type": "keyword" },
+              "access": { "type": "keyword" },
+              "access_type": { "type": "keyword" }
+            }
+          },
+          "ntfs_permissions": {
+            "type": "nested",
+            "properties": {
+              "identity": { "type": "keyword" },
+              "rights": { "type": "keyword" },
+              "access_type": { "type": "keyword" },
+              "inherited": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "com_dcom": {
+        "type": "nested",
+        "properties": {
+          "app_id": { "type": "keyword" },
+          "name": { "type": "keyword" },
+          "launch_permission": { "type": "keyword" },
+          "access_permission": { "type": "keyword" },
+          "authentication_level": { "type": "integer" },
+          "run_as": { "type": "keyword" }
+        }
+      },
+      "domain_context": {
+        "properties": {
+          "domain_joined": { "type": "boolean" },
+          "domain": { "type": "keyword" },
+          "domain_role": { "type": "keyword" },
+          "domain_users": {
+            "type": "nested",
+            "properties": {
+              "name": { "type": "keyword" },
+              "domain": { "type": "keyword" },
+              "sid": { "type": "keyword" },
+              "enabled": { "type": "boolean" }
+            }
+          },
+          "domain_groups": {
+            "type": "nested",
+            "properties": {
+              "name": { "type": "keyword" },
+              "domain": { "type": "keyword" },
+              "sid": { "type": "keyword" }
+            }
+          },
+          "trusts": {
+            "type": "nested",
+            "properties": {
+              "trusted_domain": { "type": "keyword" },
+              "trust_type": { "type": "integer" },
+              "trust_direction": { "type": "integer" },
+              "trust_status": { "type": "keyword" }
+            }
+          }
+        }
+      },
+      "sudoers": {
+        "properties": {
+          "rules": {
+            "type": "nested",
+            "properties": {
+              "rule": { "type": "text", "fields": { "raw": { "type": "keyword", "ignore_above": 1024 } } },
+              "file": { "type": "keyword" },
+              "nopasswd": { "type": "boolean" }
+            }
+          },
+          "defaults": {
+            "type": "nested",
+            "properties": {
+              "directive": { "type": "text" },
+              "file": { "type": "keyword" }
+            }
+          },
+          "aliases": {
+            "type": "nested",
+            "properties": {
+              "alias": { "type": "text" },
+              "file": { "type": "keyword" }
+            }
+          },
+          "included_files": { "type": "keyword" }
+        }
+      },
+      "ssh_config": {
+        "properties": {
+          "sshd_settings": {
+            "properties": {
+              "permit_root_login": { "type": "keyword" },
+              "password_authentication": { "type": "keyword" },
+              "pubkey_authentication": { "type": "keyword" },
+              "allow_users": { "type": "keyword" },
+              "allow_groups": { "type": "keyword" },
+              "deny_users": { "type": "keyword" },
+              "deny_groups": { "type": "keyword" },
+              "max_auth_tries": { "type": "integer" },
+              "permit_empty_passwords": { "type": "keyword" },
+              "x11_forwarding": { "type": "keyword" },
+              "max_sessions": { "type": "integer" },
+              "login_grace_time": { "type": "keyword" }
+            }
+          },
+          "authorized_keys": {
+            "type": "nested",
+            "properties": {
+              "user": { "type": "keyword" },
+              "key_count": { "type": "integer" },
+              "key_types": { "type": "keyword" }
+            }
+          }
+        }
+      },
+      "pam_config": {
+        "properties": {
+          "services": {
+            "type": "nested",
+            "properties": {
+              "name": { "type": "keyword" },
+              "modules": {
+                "type": "nested",
+                "properties": {
+                  "type": { "type": "keyword" },
+                  "control": { "type": "keyword" },
+                  "module": { "type": "keyword" },
+                  "arguments": { "type": "text" }
+                }
+              }
+            }
+          },
+          "notable_settings": {
+            "type": "nested",
+            "properties": {
+              "service": { "type": "keyword" },
+              "setting": { "type": "keyword" },
+              "detail": { "type": "text" }
+            }
+          }
+        }
+      },
+      "suid_sgid": {
+        "type": "nested",
+        "properties": {
+          "path": { "type": "keyword" },
+          "permissions": { "type": "keyword" },
+          "owner": { "type": "keyword" },
+          "group": { "type": "keyword" },
+          "size": { "type": "long" },
+          "modified": { "type": "date" },
+          "suid": { "type": "boolean" },
+          "sgid": { "type": "boolean" }
+        }
+      },
+      "file_capabilities": {
+        "type": "nested",
+        "properties": {
+          "path": { "type": "keyword" },
+          "capabilities": { "type": "keyword" },
+          "owner": { "type": "keyword" },
+          "group": { "type": "keyword" }
+        }
+      },
+      "container_context": {
+        "properties": {
+          "in_container": { "type": "boolean" },
+          "container_type": { "type": "keyword" },
+          "cgroup_info": { "type": "text" },
+          "namespaces": {
+            "type": "nested",
+            "properties": {
+              "type": { "type": "keyword" },
+              "id": { "type": "keyword" }
+            }
+          },
+          "virtualization": { "type": "keyword" }
+        }
+      },
+      "network_listeners": {
+        "type": "nested",
+        "properties": {
+          "protocol": { "type": "keyword" },
+          "state": { "type": "keyword" },
+          "address": { "type": "keyword" },
+          "port": { "type": "integer" },
+          "process": {
+            "properties": {
+              "name": { "type": "keyword" },
+              "pid": { "type": "integer" },
+              "user": { "type": "keyword" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

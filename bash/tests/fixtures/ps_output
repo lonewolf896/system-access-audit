@@ -1,0 +1,10 @@
+    1     0 root         0 ?        Ss   Mar01 /sbin/init
+    2     0 root         0 ?        S    Mar01 [kthreadd]
+  456     1 root         0 ?        Ssl  Mar01 /usr/lib/systemd/systemd-journald
+  478     1 root         0 ?        Ss   Mar01 /usr/lib/systemd/systemd-udevd
+  890     1 root         0 ?        Ss   Mar01 /usr/sbin/sshd -D
+ 1234   890 root         0 ?        Ss   Mar01 sshd: testuser [priv]
+ 1236  1234 testuser  1000 pts/0    Ss   Mar01 -bash
+ 1500     1 svcaccount  999 ?       Ssl  Mar01 /usr/bin/myapp --config /etc/myapp/config.yml
+ 2000     1 root         0 ?        Ss   Mar01 /usr/sbin/cron -f
+ 2100  1236 testuser  1000 pts/0    R+   Mar04 ps -eo pid,ppid,user,uid,tty,stat,start,comm,args --no-headers

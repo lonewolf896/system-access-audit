@@ -1,0 +1,13 @@
+12:pids:/docker/abc123def456
+11:memory:/docker/abc123def456
+10:devices:/docker/abc123def456
+9:cpuset:/docker/abc123def456
+8:blkio:/docker/abc123def456
+7:net_cls,net_prio:/docker/abc123def456
+6:cpu,cpuacct:/docker/abc123def456
+5:freezer:/docker/abc123def456
+4:rdma:/
+3:perf_event:/docker/abc123def456
+2:hugetlb:/docker/abc123def456
+1:name=systemd:/docker/abc123def456
+0::/docker/abc123def456

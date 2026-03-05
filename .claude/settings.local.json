@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bats:*)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Module -ListAvailable Pester | Select-Object -First 1 Name, Version\")",
+      "Bash(powershell.exe -NoProfile -Command \"$PSVersionTable.PSVersion\")",
+      "Bash(powershell.exe -NoProfile -Command \"Write-Output $PSVersionTable.PSVersion\")",
+      "Bash(powershell.exe -NoProfile -Command \"Write-Host \\($PSVersionTable.PSVersion.ToString\\(\\)\\)\")",
+      "Bash(powershell.exe -NoProfile -Command \"& { Write-Host $PSVersionTable.PSVersion }\")",
+      "Bash(powershell.exe -NoProfile -Command 'Write-Host $PSVersionTable.PSVersion')",
+      "Bash(powershell.exe -NoProfile -Command 'Install-Module -Name Pester -Force -SkipPublisherCheck -Scope CurrentUser -MinimumVersion 5.0.0; Get-Module -ListAvailable Pester | Select-Object Name, Version')",
+      "Bash(powershell.exe -NoProfile -Command 'Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -Scope CurrentUser')",
+      "Bash(powershell.exe -NoProfile -Command 'Install-Module -Name Pester -Force -SkipPublisherCheck -Scope CurrentUser -MinimumVersion 5.0.0')",
+      "Bash(powershell.exe -NoProfile -Command 'Get-Module -ListAvailable Pester | Select-Object Name, Version')",
+      "Bash(powershell.exe -NoProfile -Command 'Import-Module Pester -MinimumVersion 5.0.0; Invoke-Pester -Path \"\"\\\\\\\\10.0.0.69\\\\media\\\\snippets\\\\windows_audit\\\\powershell\\\\tests\"\" -Output Detailed')",
+      "Bash(powershell.exe -NoProfile -Command 'Get-ChildItem -Path \"\"$env:USERPROFILE\\\\Documents\\\\WindowsPowerShell\\\\Modules\\\\Pester\\\\5.7.1\"\" -Recurse | Unblock-File')",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command 'Import-Module Pester -MinimumVersion 5.0.0 -Force; Invoke-Pester -Path \"\"\\\\\\\\10.0.0.69\\\\media\\\\snippets\\\\windows_audit\\\\powershell\\\\tests\"\" -Output Detailed')",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ':*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command 'Get-PSDrive W -ErrorAction SilentlyContinue | Select-Object Name, Root')",
+      "Bash(net use W: \"\\\\10.0.0.69\\\\media\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command 'Get-PSDrive W | Select-Object Name, Root')"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+sshd.service                loaded active   running OpenBSD Secure Shell server
+nginx.service               loaded active   running A high performance web server
+postgresql.service          loaded active   running PostgreSQL RDBMS
+cron.service                loaded active   running Regular background program processing daemon
+myapp.service               loaded active   running My Application Service
+systemd-journald.service    loaded active   running Journal Service
+systemd-udevd.service       loaded active   running Rule-based Manager for Device Events

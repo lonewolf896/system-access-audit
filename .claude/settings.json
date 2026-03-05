@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(net use)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ':*)",
+      "Bash(robocopy \"\\\\10.0.0.69\\\\media\\\\snippets\\\\windows_audit\\\\powershell\" \"C:\\\\Users\\\\lonewolf\\\\AppData\\\\Local\\\\Temp\\\\winaudit-test\" /E /NFL /NDL /NJH)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(cmd /c \"robocopy \"\"\\\\\\\\10.0.0.69\\\\media\\\\snippets\\\\windows_audit\\\\powershell\"\" \"\"C:\\\\Users\\\\lonewolf\\\\AppData\\\\Local\\\\Temp\\\\winaudit-test\"\" /E /NFL /NDL /NJH /NJS 2>&1\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\\\tmp\\\\copy_and_test.ps1\")",
+      "Bash(powershell -Command \"Get-Module -ListAvailable Pester | Select-Object -First 1 Name, Version\")",
+      "Bash(powershell -Command \"Invoke-Pester -Path ''c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\powershell\\\\tests\\\\'' -Output Detailed\")",
+      "Bash(powershell -Command \"Import-Module Pester -Force; Invoke-Pester -Path ''c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\powershell\\\\tests\\\\'' -Output Detailed\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"Import-Module Pester -Force; Invoke-Pester -Path ''c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\powershell\\\\tests\\\\'' -Output Detailed\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"Get-ChildItem ''c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\powershell\\\\'' -Recurse -Filter ''*.ps1'' | ForEach-Object { $c = [System.IO.File]::ReadAllText\\($_.FullName\\); if \\($c -match [char]0x2014\\) { Write-Host $_.Name } }\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File 'c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\fix-emdash.ps1')",
+      "Bash(powershell -ExecutionPolicy Bypass -File 'c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\powershell\\\\Invoke-SystemAudit.ps1' -Format json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File 'c:\\\\Users\\\\lonewolf\\\\Documents\\\\windows_audit\\\\fix-containskey.ps1')"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# /etc/sudoers
+#
+# This file MUST be edited with 'visudo' as root.
+
+Defaults	env_reset
+Defaults	mail_badpass
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Host alias specification
+Host_Alias	WEBSERVERS = web1, web2, web3
+
+# User alias specification
+User_Alias	ADMINS = testuser, admin2
+
+# Cmnd alias specification
+Cmnd_Alias	SHUTDOWN = /sbin/halt, /sbin/reboot, /sbin/poweroff
+
+# User privilege specification
+root	ALL=(ALL:ALL) ALL
+
+# Allow members of group sudo to execute any command
+%sudo	ALL=(ALL:ALL) ALL
+
+# ADMINS can run SHUTDOWN without password
+ADMINS	ALL=(ALL) NOPASSWD: SHUTDOWN
+
+# appuser can restart specific services
+appuser ALL=(root) /usr/bin/systemctl restart myapp
+
+#includedir /etc/sudoers.d

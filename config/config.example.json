@@ -1,0 +1,11 @@
+{
+  "elasticsearch": {
+    "url": "https://elasticsearch.example.com:9200",
+    "index": "system-access-audit",
+    "api_key": "YOUR_API_KEY_HERE"
+  },
+  "syslog": {
+    "target": "syslog.example.com:514",
+    "protocol": "udp"
+  }
+}

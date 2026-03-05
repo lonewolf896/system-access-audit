@@ -1,0 +1,12 @@
+# sshd_config fixture
+Port 22
+PermitRootLogin prohibit-password
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers testuser appuser
+AllowGroups sudo docker
+MaxAuthTries 3
+PermitEmptyPasswords no
+X11Forwarding no
+MaxSessions 10
+LoginGraceTime 60

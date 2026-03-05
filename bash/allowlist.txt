@@ -1,0 +1,85 @@
+# Bash Command Allowlist for System Access Audit Tool
+# Commands not on this list are security findings if used in any module.
+#
+# Format: one command per line, with usage constraints in comments.
+# Lines starting with # are comments.
+
+# Text processing (read-only)
+cat
+awk
+sed                 # No -i flag (in-place edit is forbidden)
+grep
+cut
+sort
+uniq
+tr
+head
+tail
+wc
+printf
+jq                  # JSON processing
+
+# File/path inspection (read-only)
+find                # No -delete, -exec rm
+ls
+stat
+readlink
+dirname
+basename
+
+# User/identity queries (read-only)
+id
+who
+w
+last
+lastlog
+getent
+
+# Process inspection (read-only)
+ps
+
+# Network inspection (read-only)
+ss
+ip
+
+# Capability inspection (read-only)
+getcap
+
+# Systemd queries (read-only — show/status/list-* only)
+systemctl           # Only: show, status, list-units, list-unit-files, list-timers
+journalctl          # Read only
+
+# Scheduled task queries (read-only)
+crontab             # Only: -l (list)
+visudo              # Only: -c (check/validate)
+
+# System identity (read-only)
+uname
+hostname
+date
+
+# Temp file management
+mktemp              # For temp directory and pipe staging
+
+# Integrity verification
+sha256sum
+shasum
+gpg                 # Signature verification only (--verify)
+
+# Network transport — Elasticsearch push only
+curl                # ES push only, --fail-with-body
+wget                # ES push only (fallback)
+
+# Syslog transport
+logger              # Local syslog
+nc                  # Remote syslog transport only
+ncat                # Remote syslog transport only
+
+# Temp cleanup — EXIT trap only
+# rm -rf is permitted ONLY for temp directory cleanup in the EXIT trap,
+# and ONLY when the path has been validated as /tmp/system-audit-*
+
+# Shell built-ins (implicit, no allowlist entry needed):
+# - Redirects (>, >>): for local output/fallback files — never system paths
+# - /dev/udp: last-resort UDP fallback for syslog
+# - test, [, [[, echo, read, local, return, export, etc.

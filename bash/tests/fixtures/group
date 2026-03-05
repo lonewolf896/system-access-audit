@@ -1,0 +1,11 @@
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:testuser
+sudo:x:27:testuser
+users:x:100:testuser,appuser
+docker:x:998:testuser,appuser
+svcgroup:x:999:svcaccount
+nogroup:x:65534:
+sshd:x:110:
